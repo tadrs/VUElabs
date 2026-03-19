@@ -14,6 +14,7 @@
           <th class="border px-4 py-2">ID</th>
           <th class="border px-4 py-2">Name</th>
           <th class="border px-4 py-2">City</th>
+          <th class="border px-4 py-2">Actions</th>
         </tr>
       </thead>
       <tbody>
@@ -21,6 +22,20 @@
           <td class="border px-4 py-2">{{ student.id }}</td>
           <td class="border px-4 py-2">{{ student.name }}</td>
           <td class="border px-4 py-2">{{ student.city }}</td>
+          <td class="border px-4 py-2 space-x-2">
+            <button
+              @click="$emit('edit-student', student)"
+              class="bg-yellow-400 text-white px-3 py-1 rounded hover:bg-yellow-500 text-sm"
+            >
+              Edit
+            </button>
+            <button
+              @click="$emit('delete-student', student.id)"
+              class="bg-red-500 text-white px-3 py-1 rounded hover:bg-red-600 text-sm"
+            >
+              Delete
+            </button>
+          </td>
         </tr>
       </tbody>
     </table>
@@ -32,6 +47,7 @@ export default {
   name: "StudentTable",
   props: {
     students: Array
-  }
+  },
+  emits: ['show-form', 'edit-student', 'delete-student']
 }
 </script>
